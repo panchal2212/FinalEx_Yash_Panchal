@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yash Air – Reservation</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f7f9fc; margin: 0; padding: 20px;">
+
+<h2 style="text-align: center; color: #333;">Reservation Form</h2>
+
+<form th:action="@{/reserve}" th:object="${reservation}" method="post" 
+      style="max-width: 500px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+  <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+    <legend style="font-weight: bold; color: #444;">Flight</legend>
+    <label>Flight #: <input th:field="*{flightNumber}" style="width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 10px;"/></label>
+    <label>Origin: <input th:field="*{origin}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Destination: <input th:field="*{destination}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Travel Date (YYYY-MM-DD): <input th:field="*{travelDate}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Seats: <input th:field="*{seats}" type="number" min="1" style="width: 100%; padding: 8px;"/></label>
+  </fieldset>
+
+  <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+    <legend style="font-weight: bold; color: #444;">Customer</legend>
+    <label>First Name: <input th:field="*{customer.firstName}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Last Name: <input th:field="*{customer.lastName}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Email: <input th:field="*{customer.email}" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Phone: <input th:field="*{customer.phone}" style="width: 100%; padding: 8px;"/></label>
+  </fieldset>
+
+  <fieldset style="border: 1px solid #ccc; padding: 15px; border-radius: 5px; margin-bottom: 15px;">
+    <legend style="font-weight: bold; color: #444;">Payment</legend>
+    <label>Method: <input th:field="*{payment.method}" placeholder="CARD/CASH/INTERAC" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Amount: <input th:field="*{payment.amount}" step="0.01" style="width: 100%; padding: 8px; margin-bottom: 10px;"/></label>
+    <label>Currency: <input th:field="*{payment.currency}" value="CAD" style="width: 100%; padding: 8px;"/></label>
+  </fieldset>
+
+  <div th:if="${#fields.hasErrors('*')}">
+    <p style="color:red">Please correct the errors:</p>
+    <ul style="color:red; padding-left: 20px;">
+      <li th:each="e : ${#fields.errors('*')}" th:text="${e}"></li>
+    </ul>
+  </div>
+
+  <button type="submit" style="width: 100%; background-color: #007bff; color: white; padding: 10px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
+    Submit Reservation
+  </button>
+</form>
+
+</body>
+</html>
